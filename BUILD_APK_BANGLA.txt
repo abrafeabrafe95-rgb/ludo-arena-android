@@ -1,0 +1,36 @@
+LUDO ARENA APK BUILD — বাংলা নির্দেশনা
+====================================
+
+এই project-এ Android APK build করার GitHub Actions workflow যোগ করা হয়েছে। এই পরিবেশে Android SDK/Gradle না থাকায় APK নিজে compile করা যায়নি। GitHub-এর build runner-এ এটি build করার ব্যবস্থা রাখা হয়েছে।
+
+সবচেয়ে সহজ পদ্ধতি (GitHub website দিয়ে)
+--------------------------------------
+1. https://github.com এ নিজের account-এ sign in করো।
+2. New repository তৈরি করো, নাম দাও LudoArena; Public বা Private যেকোনোটি চলবে।
+3. ZIP extract করো। Extract করা ludo_arena_android folder-এর ভেতরের সব ফাইল ও folder (app, .github, build.gradle.kts, settings.gradle.kts ইত্যাদি) repository-র root-এ upload করো। গুরুত্বপূর্ণ: .github folder-টিও upload হতে হবে।
+4. Commit changes করো।
+5. Repository-র Actions tab খোলো। প্রথমবার GitHub Actions enable করতে বললে enable করো।
+6. বাম পাশে “Build Ludo Arena APK” workflow নির্বাচন করো। “Run workflow” থাকলে সেটি চাপো; push করলেই workflow নিজে থেকেও চলবে।
+7. Build সফল হলে workflow run-এর পেজের নিচে Artifacts অংশে “LudoArena-debug-apk” নামে ZIP পাবে। সেটি download করে extract করলে app-debug.apk পাবে।
+8. APK Android ফোনে পাঠাও, tap করে install করো। Android যদি অনুমতি চায়, শুধু নিজের ডাউনলোড করা APK ইনস্টল করার অনুমতি দেবে।
+
+Android Studio দিয়ে স্থানীয়ভাবে
+------------------------------
+1. Android Studio-তে এই folder-টি Open করো।
+2. Gradle Sync শেষ হতে দাও; Android SDK Platform 35 এবং JDK 17 ইনস্টল থাকতে হবে।
+3. Build > Build Bundle(s) / APK(s) > Build APK(s) চাপো।
+4. APK: app/build/outputs/apk/debug/app-debug.apk
+
+গেম ফিচার
+---------
+- Offline Ludo-style board game
+- 1 Player vs 3 CPU players অথবা 4-player Pass & Play
+- চার রঙের গুটি, dice, safe cells, capture, home lane এবং win condition
+- সাধারণ “ROLL DICE” বাটনে একটানা 3 সেকেন্ড press-and-hold করলে 6 আসে; আলাদা trick button বা indicator নেই
+
+সততা ও সীমাবদ্ধতা
+-----------------
+- এই ZIP নিজে APK নয়; APK GitHub Actions বা Android Studio-তে build করতে হবে।
+- এটি Ludo Arena নামে নিজস্ব game; official Ludo King app বা তার proprietary code/assets নয়।
+- 3-second roll feature শুধু এই নিজস্ব offline game-এ কাজ করে; Ludo King বা অন্য কারও online game-এ নয়।
+- এই workflow debug APK তৈরি করে। Play Store প্রকাশের জন্য আলাদা release signing, store listing, policy ও testing লাগবে।
